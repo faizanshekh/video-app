@@ -50804,7 +50804,7 @@ body {
     }
 }
 [data-kt-app-layout="dark-sidebar"] .app-sidebar {
-    background-color: #0d0e12;
+    background-color: #fff;
     border-right: 0;
 }
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .hover-scroll-overlay-y,
@@ -50860,7 +50860,7 @@ body {
     color: #636674 !important;
 }
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item .menu-link {
-    color: #9a9cae;
+    color: #000;
 }
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item .menu-link .menu-title {
     color: #9a9cae;
@@ -50954,11 +50954,11 @@ body {
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item.hover:not(.here) > .menu-link:not(.disabled):not(.active):not(.here),
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item:not(.here) .menu-link:hover:not(.disabled):not(.active):not(.here) {
     transition: color 0.2s ease;
-    color: #f5f5f5;
+    color: #000;
 }
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item.hover:not(.here) > .menu-link:not(.disabled):not(.active):not(.here) .menu-title,
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item:not(.here) .menu-link:hover:not(.disabled):not(.active):not(.here) .menu-title {
-    color: #f5f5f5;
+    color: #000;
 }
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item.hover:not(.here) > .menu-link:not(.disabled):not(.active):not(.here) .menu-icon,
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item.hover:not(.here) > .menu-link:not(.disabled):not(.active):not(.here) .menu-icon .svg-icon,
@@ -50966,7 +50966,7 @@ body {
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item:not(.here) .menu-link:hover:not(.disabled):not(.active):not(.here) .menu-icon,
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item:not(.here) .menu-link:hover:not(.disabled):not(.active):not(.here) .menu-icon .svg-icon,
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item:not(.here) .menu-link:hover:not(.disabled):not(.active):not(.here) .menu-icon i {
-    color: #f5f5f5;
+    color: #000;
 }
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item.hover:not(.here) > .menu-link:not(.disabled):not(.active):not(.here) .menu-bullet .bullet,
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item:not(.here) .menu-link:hover:not(.disabled):not(.active):not(.here) .menu-bullet .bullet {
@@ -50991,16 +50991,16 @@ body {
 }
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item .menu-link.active {
     transition: color 0.2s ease;
-    background-color: #1c1c21;
-    color: #f5f5f5;
+    background-color: rgb(238, 238, 240);
+    color: #000;
 }
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item .menu-link.active .menu-title {
-    color: #f5f5f5;
+    color: #000;
 }
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item .menu-link.active .menu-icon,
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item .menu-link.active .menu-icon .svg-icon,
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item .menu-link.active .menu-icon i {
-    color: #f5f5f5;
+    color: #000;
 }
 [data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item .menu-link.active .menu-bullet .bullet {
     background-color: #f5f5f5;
