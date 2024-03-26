@@ -1,56 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>ApnaSong - Web Player: Music for everyone</title>
+        <link rel="icon" href="/fav.png" type="image/icon type" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous" />
+        <link rel="stylesheet" href="/assets/css/style.css" />
+        <link rel="stylesheet" href="/assets/css/utility.css" />
+    </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ApnaSong - Web Player: Music for everyone</title>
-    <link rel="icon" href="/fav.png" type="image/icon type">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <link rel="stylesheet" href="/assets/css/style.css">
-    <link rel="stylesheet" href="/assets/css/utility.css">
-
-</head>
-
-<body>
-    <div class="container-fluid">
-        <div class="row flex-grow-1 bg-black">
-            <div class="col-md-3 left">
-                <div class="close">
-                    <img width="30" class="invert" src="/assets/media/img/close.svg" alt="">
-                </div>
-                <div class="library bg-grey px-1">
-                    <div class="heading d-flex align-items-center">
-                        <img class="invert" src="/assets/media/img/playlist.svg" alt="">
-                        <h5 class="mb-0 ml-1">
-                            Assets
-                        </h5>
-                      
-                    </div>  
-                    <div class="row">
-                        <div class="col-12 d-flex justify-content-center">
-                            <div class="card border border-secondary">
-                                <label for="videoInput" class="upload-icon text-center">
-                                    <input type="file" id="videoInput" accept="video/*" class="d-none">
-                                    <span>
-                                    Upload Video
-
-                                    </span>
+    <body>
+        <div class="container-fluid">
+            <div class="row flex-grow-1 bg-black">
+                <div class="col-md-3 left">
+                    <div class="close">
+                        <img width="30" class="invert" src="/assets/media/img/close.svg" alt="" />
+                    </div>
+                    <div class="library bg-grey px-1">
+                        <div class="heading d-flex align-items-center">
+                            <img class="invert" src="/assets/media/img/playlist.svg" alt="" />
+                            <h5 class="mb-0 ml-1">
+                                Assets
+                            </h5>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 d-flex justify-content-center">
+                                <div class="card border border-secondary mx-3">
+                                    <label for="videoInput" class="upload-icon text-center">
+                                        <input type="file" id="videoInput" accept="video/*" class="d-none" />
+                                        <span>
+                                            Upload Video
+                                        </span>
                                     </label>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="songList">
-                        <ul>
-                            <!-- Your list items here -->
-                        </ul>
+                        <div class="videoList">
+                            <ul class="mb-0">
+                                <!-- Your list items here -->
+                            </ul>
+                        </div>
+                        <div class="songList">
+                            <ul>
+                                <!-- Your list items here -->
+                            </ul>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-6 right bg-grey">
+                <div class="col-md-6 right bg-grey">
                     <div class="nav">
-                        <div class="hamburgerContainer ">
-                            <img width="40" class="invert hamburger" src="/assets/media/img/hamburger.svg" alt="">
+                        <div class="hamburgerContainer">
+                            <img width="40" class="invert hamburger" src="/assets/media/img/hamburger.svg" alt="" />
                         </div>
                     </div>
                     <div class="buttons">
@@ -58,66 +59,63 @@
                         <button class="loginbtn">Log in</button> -->
                     </div>
                     <!-- <h1 class="p-0">ApnaSong Playlists</h1> -->
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div class="card">
-                                    <div class="card-body">
-                                        <!-- <video id="my-video" class="video-js" controls preload="auto" width="100%"  data-setup="{}">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <!-- <video id="my-video" class="video-js" controls preload="auto" width="100%"  data-setup="{}">
                                             <source src="/assets/media/videos/pexels-marc-espejo-6548176 (1080p).mp4" type="video/mp4">
                                            
                                           </video> -->
-                                          <div id="videoContainer"></div>
-                                    </div>
+                                    <div id="videoContainer"></div>
                                 </div>
                             </div>
                         </div>
-                 
-            </div>
-            <div class="col-md-3 left">
-                <!-- <div class="home bg-grey rounded mb-1 p-3">
+                    </div>
+                </div>
+                <div class="col-md-3 left">
+                    <!-- <div class="home bg-grey rounded mb-1 p-3">
                     <ul>
                         <li><img class="invert" src="/assets/media/img/home.svg" alt="home">Export</li>
                     </ul>
                 </div> -->
-                <div class="library bg-grey">
-                    <div class="heading d-flex align-items-center">
-                        <img class="invert" src="/assets/media/img/playlist.svg" alt="">
-                        <h5 class="mb-0 ml-1">
-                            Properties
-                        </h5>
-                    </div>
-                    <div class="songList">
-                        <ul>
-                        </ul>
+                    <div class="library bg-grey">
+                        <div class="heading d-flex align-items-center">
+                            <img class="invert" src="/assets/media/img/playlist.svg" alt="" />
+                            <h5 class="mb-0 ml-1">
+                                Properties
+                            </h5>
+                        </div>
+                        <div class="songList">
+                            <ul></ul>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-12 p-0">
-                <div class="playbar">
-                    <div class="seekbar">
-                        <div class="circle">
-                            <!-- Your circle content here -->
-                        </div>
-                    </div>
-                    <div class="abovebar">
-                        <div class="songinfo">
-                            <!-- Your song info content here -->
-                        </div>
-                        <div class="songbuttons">
-                            <img width="35" id="previous" src="/assets/media/img/prevsong.svg" alt="">
-                            <img width="35" id="play" src="/assets/media/img/play.svg" alt="">
-                            <img width="35" id="next" src="/assets/media/img/nextsong.svg" alt="">
-                        </div>
-                        <div class="timevol">
-                            <div class="songtime">
-                                <!-- Your song time content here -->
+            <div class="row">
+                <div class="col-lg-12 p-0">
+                    <div class="playbar">
+                        <div class="seekbar">
+                            <div class="circle">
+                                <!-- Your circle content here -->
                             </div>
-                            <div class="volume">
-                                <img width="25" src="/assets/media/img/volume.svg" alt="">
-                                <div class="range">
-                                    <input type="range" name="volume" id="">
+                        </div>
+                        <div class="abovebar">
+                            <div class="songinfo">
+                                <!-- Your song info content here -->
+                            </div>
+                            <div class="songbuttons">
+                                <img width="35" id="previous" src="/assets/media/img/prevsong.svg" alt="" />
+                                <img width="35" id="play" onclick="videoPlay()" src="/assets/media/img/play.svg" alt="" />
+                                <img width="35" id="next" src="/assets/media/img/nextsong.svg" alt="" />
+                            </div>
+                            <div class="timevol">
+                                <div class="videoTime text-light"></div>
+                                <div class="volume">
+                                    <img width="25" src="/assets/media/img/volume.svg" alt="" />
+                                    <div class="range">
+                                        <input type="range" name="volume" id="" />
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -125,34 +123,31 @@
                 </div>
             </div>
         </div>
-    </div>
-    <script>
-        document.getElementById('videoInput').addEventListener('change', function () {
-            var input = this;
-            var container = document.getElementById('videoContainer');
-            
-            if (input.files && input.files[0]) {
-                var reader = new FileReader();
-                
-                reader.onload = function (e) {
-                    // container.innerHTML = '<img src="' + e.target.result + '" alt="Uploaded Image">';
-                     container.innerHTML = `<video id="my-video" class="video-js" controls preload="auto" width="100%"  data-setup="{}">
-                                            <source src="${e.target.result}" type="video/mp4">
-                                           
-                                          </video>`;
-                };
-                
-                reader.readAsDataURL(input.files[0]);
-            } else {
-                container.innerHTML = 'Please select an image.';
-            }
-        });
-    </script>
-    
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
-    <script src="/assets/media/js/script.js"></script>
-</body>
 
+        <script>
+            document.getElementById("videoInput").addEventListener("change", function () {
+                var input = this;
+                var container = document.getElementById("videoContainer");
+
+                if (input.files && input.files[0]) {
+                    var reader = new FileReader();
+
+                    reader.onload = function (e) {
+                        container.innerHTML = `<video id="video" class="video-js"  preload="auto" width="100%"  data-setup="{}">
+                                    <source src="${e.target.result}" type="video/mp4">
+                                   
+                                  </video>`;
+                    };
+
+                    reader.readAsDataURL(input.files[0]);
+                } else {
+                    container.innerHTML = "Please select an image.";
+                }
+            });
+        </script>
+        <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+        <script src="/assets/js/script.js"></script>
+    </body>
 </html>
