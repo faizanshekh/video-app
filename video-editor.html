@@ -37,15 +37,15 @@
                             </div>
                         </div>
                         <div class="videoList">
-                            <ul class="mb-0">
+                            <ul class="mb-0 ">
                                 <!-- Your list items here -->
                             </ul>
                         </div>
-                        <div class="songList">
-                            <ul>
-                                <!-- Your list items here -->
-                            </ul>
-                        </div>
+                            <div class="songList">
+                                <ul>
+                                    <!-- Your list items here -->
+                                </ul>
+                            </div>
                     </div>
                 </div>
                 <div class="col-md-6 right bg-grey">
@@ -58,16 +58,22 @@
                         <!-- <button class="signupbtn">Sign up</button>
                         <button class="loginbtn">Log in</button> -->
                     </div>
+                    <div class="heading d-flex justify-content-center align-items-center">
+                        <img class="invert" src="/assets/media/img/playlist.svg" alt="" />
+                        <h5 class="mb-0 ml-1">
+                            Videos
+                        </h5>
+                    </div>
                     <!-- <h1 class="p-0">ApnaSong Playlists</h1> -->
                     <div class="row">
                         <div class="col-lg-12">
                             <div class="card">
                                 <div class="card-body">
-                                    <video id="video" class="video-js"  preload="auto"  width="100%"  data-setup="{}">
+                                    <video id="video"  preload="auto"  width="100%"  data-setup="{}">
                                             <source src="/assets/media/videos/pexels-marc-espejo-6548176 (1080p).mp4" type="video/mp4">
                                            
                                           </video>
-                                    <div id="videoContainer"></div>
+                                    <!-- <div id="videoContainer"></div> -->
                                 </div>
                             </div>
                         </div>
@@ -86,23 +92,23 @@
                                 Properties
                             </h5>
                         </div>
-                        <div class="songList">
+                        <!-- <div class="songList">
                             <ul></ul>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-lg-12 p-0">
                     <div class="playbar">
-                        <div class="seekbar">
-                            <div class="circle">
-                                <!-- Your circle content here -->
-                            </div>
-                        </div>
+                       
                         <div class="abovebar">
                             <div class="songinfo">
-                                <!-- Your song info content here -->
+                            </div>
+                            <div class="seekbar">
+                                <div class="circle">
+                                    <!-- Your circle content here -->
+                                </div>
                             </div>
                             <div class="songbuttons">
                                 <img width="35" id="previous" src="/assets/media/img/prevsong.svg" alt="" />
@@ -115,14 +121,13 @@
                        
                                 <div class="videoTime invert">
                                     00:00 / 00:00
-
-                                </div>
+                                </div> 
                                 <div class="volume ml-5">
                                     <img width="25" src="/assets/media/img/volume.svg" alt="">
                                     <div class="range">
                                         <input type="range" name="volume" id="">
                                     </div>
-                                </div>>
+                                </div>  
                         </div>
                     </div>
                 </div>
@@ -132,16 +137,13 @@
         <script>
             document.getElementById("videoInput").addEventListener("change", function () {
                 var input = this;
-                var container = document.getElementById("videoContainer");
+                var CurrVideo = document.getElementById("video");
 
                 if (input.files && input.files[0]) {
                     var reader = new FileReader();
 
                     reader.onload = function (e) {
-                        container.innerHTML = `<video id="video" class="video-js" ontimeupdate="timeupdate()"  preload="auto" width="100%"  data-setup="{}">
-                                    <source src="${e.target.result}" type="video/mp4">
-                                   
-                                  </video>`;
+                        CurrVideo.src = e.target.result;
                     };
 
                     reader.readAsDataURL(input.files[0]);

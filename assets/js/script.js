@@ -1,7 +1,10 @@
 let play = document.getElementById("play");
 let CurrVideo = document.getElementById("video");
+
 let videos;
+let currentSong = new Audio();
 let songs;
+let currFolder;
 
 function secondsToMinutesSeconds(seconds) {
     if (isNaN(seconds) || seconds < 0) {
@@ -11,18 +14,97 @@ function secondsToMinutesSeconds(seconds) {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = Math.floor(seconds % 60);
 
-    const formattedMinutes = String(minutes).padStart(2, '0');
-    const formattedSeconds = String(remainingSeconds).padStart(2, '0');
+    const formattedMinutes = String(minutes).padStart(2, "0");
+    const formattedSeconds = String(remainingSeconds).padStart(2, "0");
 
     return `${formattedMinutes}:${formattedSeconds}`;
 }
 
-
 async function getSongs(folder) {
+    currFolder = folder;
+    console.log(currFolder);
+    let a = await fetch(`/${folder}/`);
+    let response = await a.text();
+    let div = document.createElement("div");
+    div.innerHTML = response;
+    let as = div.getElementsByTagName("a");
+    songs = [];
+    for (let index = 0; index < as.length; index++) {
+        const element = as[index];
+        if (element.href.endsWith(".mp3")) {
+            songs.push(element.href);
+            // .split(`/${folder}/`)[1]
+        }
+    }
+
+    // Show all the songs in the playlist
+    let songUL = document.querySelector(".songList").getElementsByTagName("ul")[0];
+    songUL.innerHTML = "";
+    for (const song of songs) {
+        songUL.innerHTML =
+            songUL.innerHTML +
+            `<li id="playList">
+            <img class="invert" width="34" src="/assets/media/img/music.svg" alt="">
+            
+                            <div class="info d-flex justify-content-around align-items-center">
+                                <div> ${song.slice(31, 53).replaceAll("%20", " ")}</div>
+                                 <img class="invert" id="play2"  width="28" src="/assets/media/img/play.svg" alt="">
+                            </div>
+                          </li>`;
+    }
+
+    // Attach an event listener to each song
+    // Array.from(document.querySelector(".songList").getElementsByTagName("li")).forEach(e => {
+    //     e.addEventListener("click", element => {
+    //         playMusic(e.querySelector(".info").firstElementChild.innerHTML.trim())
+
+    //     })
+    // })
+
+    return songs;
+}
+
+
+
+async function mainSongs() {
+    // Get the list of all the songs
+    await getSongs("songs/cs");
+    // playMusic(songs[0], true)
+
+    // Attach an event listener to play, next and previous
+    playList.addEventListener("click", () => {
+        if (currentSong.paused) {
+            currentSong.src = songs[0];
+            console.log(currentSong);
+            currentSong.play();
+            play2.src = "/assets/media/img/pause.svg";
+        } else {
+            currentSong.pause();
+            play2.src = "/assets/media/img/play.svg";
+        }
+    });
+
+    // Listen for timeupdate event
+    // currentSong.addEventListener("timeupdate", () => {
+    //     document.querySelector(".songtime").innerHTML = `${secondsToMinutesSeconds(currentSong.currentTime)} / ${secondsToMinutesSeconds(currentSong.duration)}`
+    //     document.querySelector(".circle").style.left = (currentSong.currentTime / currentSong.duration) * 100 + "%";
+    // })
+
+    // Add an event listener to seekbar
+    // document.querySelector(".seekbar").addEventListener("click", e => {
+    //     let percent = (e.offsetX / e.target.getBoundingClientRect().width) * 100;
+    //     document.querySelector(".circle").style.left = percent + "%";
+    //     currentSong.currentTime = ((currentSong.duration) * percent) / 100
+    // })
+}
+
+mainSongs();
+
+async function getVideos(folder) {
     currFolder = folder;
     let a = await fetch(`/${folder}/`);
     let response = await a.text();
-    console.log(response);
+    // console.log(response);
 
     let div = document.createElement("div");
     div.innerHTML = response;
@@ -41,114 +123,80 @@ async function getSongs(folder) {
     for (const video of videos) {
         videoUL.innerHTML =
             videoUL.innerHTML +
-            `<div class="row">
-        <div class="col-md-6 p-2">
-        <a href="javascript:void(0)"> <video id="video" class="video-js" preload="auto" width="100%"  data-setup="{}">
-        <source src="${video}"   type="video/mp4">
-       
-        </video></a>
-        </div>
-        <div class="col-md-6 p-2">
-        <video id="video" class="video-js"  preload="auto" width="100%"  data-setup="{}">
-        <source src="${video}" onclick="videoChange(this.src)" type="video/mp4">
-       
-      </video>
-        </div>
-        </div>`;
+            `
+            <div class="row">
+            <div class="col-md-6 p-2">
+            <a href="javascript:void(0)"> <video class="videoItem" preload="auto" width="100%"  data-setup="{}">
+            <source src="${video}"  class="video-src" type="video/mp4">
+           
+            </video></a>
+            </div>
+           
+            </div>
+        `;
     }
-    songs = [];
-    for (let index = 0; index < as.length; index++) {
-        const element = as[index];
-        if (element.href.endsWith(".mp3")) {
-            songs.push(element.href.split(`/${folder}/`)[1]);
-        }
-    }
-    let songUL = document.querySelector(".songList").getElementsByTagName("ul")[0];
-    songUL.innerHTML = "";
-    for (const song of songs) {
-        songUL.innerHTML =
-            songUL.innerHTML +
-            `<li>  <img class="invert" width="34" src="/assets/media/img/play.svg" alt="">
-                            <div class="info">
-                                <div> ${song.replaceAll("%20", " ")}</div>
-                                <div></div>
-                            </div>
-                            </li>`;
-    }
-
-    // // Attach an event listener to each song
-    // Array.from(document.querySelector(".videoList").getElementsByTagName("li")).forEach(e => {
-    //     e.addEventListener("click", element => {
-    //         playMusic(e.querySelector(".info").firstElementChild.innerHTML.trim())
-
-    //     })
-    // })
-
     return videos;
 }
 
-
-async function main() {
-    // Get the list of all the songs
-    await getSongs("video/cs");
-    // playMusic(songs[0], true)
-
-    // Display all the albums on the page
-    // await displayAlbums()
+async function mainVideos() {
+    await getVideos("video/cs");
 
     play.addEventListener("click", () => {
-    if (CurrVideo.paused) {
-        CurrVideo.play();
-        play.src = "/assets/media/img/pause.svg";
-    } else {
-        CurrVideo.pause();
-        play.src = "/assets/media/img/play.svg";
-    }
-    })
+        if (CurrVideo.paused) {
+            CurrVideo.play();
+            play.src = "/assets/media/img/pause.svg";
+        } else {
+            CurrVideo.pause();
+            play.src = "/assets/media/img/play.svg";
+        }
+    });
+
+    var videoItems = document.querySelectorAll(".videoItem");
+
+    videoItems.forEach(videoItem => {
+        videoItem.addEventListener("click", () => {
+            let src = videoItem.querySelector(".video-src").src;
+            CurrVideo.src = src;
+            localStorage.setItem("video", JSON.stringify({ Src: CurrVideo.src }));
+        });
+    });
 
     // Listen for timeupdate event
     CurrVideo.addEventListener("timeupdate", () => {
-        document.querySelector(".videoTime").innerHTML = `${secondsToMinutesSeconds(CurrVideo.currentTime)} / ${secondsToMinutesSeconds(CurrVideo.duration)}`
+        document.querySelector(".videoTime").innerHTML = `${secondsToMinutesSeconds(CurrVideo.currentTime)} / ${secondsToMinutesSeconds(CurrVideo.duration)}`;
         document.querySelector(".circle").style.left = (CurrVideo.currentTime / CurrVideo.duration) * 100 + "%";
-    })
+    });
 
     // Add an event listener to seekbar
-    document.querySelector(".seekbar").addEventListener("click", e => {
-
+    document.querySelector(".seekbar").addEventListener("click", (e) => {
         let percent = (e.offsetX / e.target.getBoundingClientRect().width) * 100;
         document.querySelector(".circle").style.left = percent + "%";
-        CurrVideo.currentTime = ((CurrVideo.duration) * percent) / 100
-    })
+        CurrVideo.currentTime = (CurrVideo.duration * percent) / 100;
+    });
 
-      
-    
     // Add an event to volume
-    document.querySelector(".range").getElementsByTagName("input")[0].addEventListener("change", (e) => {
-        console.log("Setting volume to", e.target.value, "/ 100")
-        CurrVideo.volume = parseInt(e.target.value) / 100
-        if (CurrVideo.volume >0){
-            document.querySelector(".volume>img").src = document.querySelector(".volume>img").src.replace("mute.svg", "volume.svg")
-        }
-    })
-    
+    document
+        .querySelector(".range")
+        .getElementsByTagName("input")[0]
+        .addEventListener("change", (e) => {
+            console.log("Setting volume to", e.target.value, "/ 100");
+            CurrVideo.volume = parseInt(e.target.value) / 100;
+            if (CurrVideo.volume > 0) {
+                document.querySelector(".volume>img").src = document.querySelector(".volume>img").src.replace("mute.svg", "volume.svg");
+            }
+        });
 
     // Add event listener to mute the track
-    document.querySelector(".volume>img").addEventListener("click", e=>{ 
-        if(e.target.src.includes("volume.svg")){
-            e.target.src = e.target.src.replace("volume.svg", "mute.svg")
+    document.querySelector(".volume>img").addEventListener("click", (e) => {
+        if (e.target.src.includes("volume.svg")) {
+            e.target.src = e.target.src.replace("volume.svg", "mute.svg");
             CurrVideo.volume = 0;
             document.querySelector(".range").getElementsByTagName("input")[0].value = 0;
-        }
-        else{
-            e.target.src = e.target.src.replace("mute.svg", "volume.svg")
-            CurrVideo.volume = .10;
+        } else {
+            e.target.src = e.target.src.replace("mute.svg", "volume.svg");
+            CurrVideo.volume = 0.1;
             document.querySelector(".range").getElementsByTagName("input")[0].value = 10;
         }
-
-    })
-
-
-
+    });
 }
-main();
-
+mainVideos();
