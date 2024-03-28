@@ -3,6 +3,21 @@ let CurrVideo = document.getElementById("video");
 let videos;
 let songs;
 
+function secondsToMinutesSeconds(seconds) {
+    if (isNaN(seconds) || seconds < 0) {
+        return "00:00";
+    }
+
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+
+    const formattedMinutes = String(minutes).padStart(2, '0');
+    const formattedSeconds = String(remainingSeconds).padStart(2, '0');
+
+    return `${formattedMinutes}:${formattedSeconds}`;
+}
+
+
 async function getSongs(folder) {
     currFolder = folder;
     let a = await fetch(`/${folder}/`);
@@ -28,14 +43,14 @@ async function getSongs(folder) {
             videoUL.innerHTML +
             `<div class="row">
         <div class="col-md-6 p-2">
-        <video id="video" class="video-js"  preload="auto" width="100%"  data-setup="{}">
-        <source src="${video}" type="video/mp4">
+        <a href="javascript:void(0)"> <video id="video" class="video-js" preload="auto" width="100%"  data-setup="{}">
+        <source src="${video}"   type="video/mp4">
        
-      </video>
+        </video></a>
         </div>
         <div class="col-md-6 p-2">
         <video id="video" class="video-js"  preload="auto" width="100%"  data-setup="{}">
-        <source src="${video}" type="video/mp4">
+        <source src="${video}" onclick="videoChange(this.src)" type="video/mp4">
        
       </video>
         </div>
@@ -72,6 +87,7 @@ async function getSongs(folder) {
     return videos;
 }
 
+
 async function main() {
     // Get the list of all the songs
     await getSongs("video/cs");
@@ -80,11 +96,7 @@ async function main() {
     // Display all the albums on the page
     // await displayAlbums()
 
-    // Attach an event listener to play, next and previous
-}
-main();
-function videoPlay() {
-    var CurrVideo = document.getElementById("video");
+    play.addEventListener("click", () => {
     if (CurrVideo.paused) {
         CurrVideo.play();
         play.src = "/assets/media/img/pause.svg";
@@ -92,4 +104,51 @@ function videoPlay() {
         CurrVideo.pause();
         play.src = "/assets/media/img/play.svg";
     }
+    })
+
+    // Listen for timeupdate event
+    CurrVideo.addEventListener("timeupdate", () => {
+        document.querySelector(".videoTime").innerHTML = `${secondsToMinutesSeconds(CurrVideo.currentTime)} / ${secondsToMinutesSeconds(CurrVideo.duration)}`
+        document.querySelector(".circle").style.left = (CurrVideo.currentTime / CurrVideo.duration) * 100 + "%";
+    })
+
+    // Add an event listener to seekbar
+    document.querySelector(".seekbar").addEventListener("click", e => {
+
+        let percent = (e.offsetX / e.target.getBoundingClientRect().width) * 100;
+        document.querySelector(".circle").style.left = percent + "%";
+        CurrVideo.currentTime = ((CurrVideo.duration) * percent) / 100
+    })
+
+      
+    
+    // Add an event to volume
+    document.querySelector(".range").getElementsByTagName("input")[0].addEventListener("change", (e) => {
+        console.log("Setting volume to", e.target.value, "/ 100")
+        CurrVideo.volume = parseInt(e.target.value) / 100
+        if (CurrVideo.volume >0){
+            document.querySelector(".volume>img").src = document.querySelector(".volume>img").src.replace("mute.svg", "volume.svg")
+        }
+    })
+    
+
+    // Add event listener to mute the track
+    document.querySelector(".volume>img").addEventListener("click", e=>{ 
+        if(e.target.src.includes("volume.svg")){
+            e.target.src = e.target.src.replace("volume.svg", "mute.svg")
+            CurrVideo.volume = 0;
+            document.querySelector(".range").getElementsByTagName("input")[0].value = 0;
+        }
+        else{
+            e.target.src = e.target.src.replace("mute.svg", "volume.svg")
+            CurrVideo.volume = .10;
+            document.querySelector(".range").getElementsByTagName("input")[0].value = 10;
+        }
+
+    })
+
+
+
 }
+main();
+

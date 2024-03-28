@@ -11,7 +11,7 @@
     </head>
 
     <body>
-        <div class="container-fluid">
+        <div class="container-fluid ">
             <div class="row flex-grow-1 bg-black">
                 <div class="col-md-3 left">
                     <div class="close">
@@ -63,10 +63,10 @@
                         <div class="col-lg-12">
                             <div class="card">
                                 <div class="card-body">
-                                    <!-- <video id="my-video" class="video-js" controls preload="auto" width="100%"  data-setup="{}">
+                                    <video id="video" class="video-js"  preload="auto"  width="100%"  data-setup="{}">
                                             <source src="/assets/media/videos/pexels-marc-espejo-6548176 (1080p).mp4" type="video/mp4">
                                            
-                                          </video> -->
+                                          </video>
                                     <div id="videoContainer"></div>
                                 </div>
                             </div>
@@ -106,18 +106,23 @@
                             </div>
                             <div class="songbuttons">
                                 <img width="35" id="previous" src="/assets/media/img/prevsong.svg" alt="" />
-                                <img width="35" id="play" onclick="videoPlay()" src="/assets/media/img/play.svg" alt="" />
+                                <img width="35" id="play"  src="/assets/media/img/play.svg" alt="" />
                                 <img width="35" id="next" src="/assets/media/img/nextsong.svg" alt="" />
                             </div>
+                         
                             <div class="timevol">
-                                <div class="videoTime text-light"></div>
-                                <div class="volume">
-                                    <img width="25" src="/assets/media/img/volume.svg" alt="" />
-                                    <div class="range">
-                                        <input type="range" name="volume" id="" />
-                                    </div>
+
+                       
+                                <div class="videoTime invert">
+                                    00:00 / 00:00
+
                                 </div>
-                            </div>
+                                <div class="volume ml-5">
+                                    <img width="25" src="/assets/media/img/volume.svg" alt="">
+                                    <div class="range">
+                                        <input type="range" name="volume" id="">
+                                    </div>
+                                </div>>
                         </div>
                     </div>
                 </div>
@@ -133,7 +138,7 @@
                     var reader = new FileReader();
 
                     reader.onload = function (e) {
-                        container.innerHTML = `<video id="video" class="video-js"  preload="auto" width="100%"  data-setup="{}">
+                        container.innerHTML = `<video id="video" class="video-js" ontimeupdate="timeupdate()"  preload="auto" width="100%"  data-setup="{}">
                                     <source src="${e.target.result}" type="video/mp4">
                                    
                                   </video>`;
@@ -144,6 +149,7 @@
                     container.innerHTML = "Please select an image.";
                 }
             });
+          
         </script>
         <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
