@@ -53,9 +53,10 @@ body {
 }
 
 .library {
-    min-height: 100vh;
+    min-height: 100%;
     position: relative;
     overflow-y: scroll;
+    overflow-x: hidden;
 }
 
 .footer {
@@ -202,9 +203,9 @@ body {
 }
 
 .songList {
-    height: 544px;
+    height: auto;
     overflow: auto;
-    margin-bottom: 44px;
+    /* margin-bottom: 44px; */
 }
 
 .hamburger {
@@ -327,6 +328,46 @@ body {
 }
 .invert{
     filter: invert(1);
+}
+#drop-area {
+    border: 2px dashed #ccc;
+    border-radius: 20px;
+    width: 100%;
+    font-family: sans-serif;
+    /* margin: 100px auto; */
+    padding: 20px;
+}
+#drop-area.highlight {
+    border-color: purple;
+}
+p {
+    margin-top: 0;
+}
+.my-form {
+    margin-bottom: 10px;
+}
+#gallery {
+    margin-top: 10px;
+}
+#gallery video {
+    width: 100%;
+
+}
+.button {
+    display: inline-block;
+    padding: 10px;
+    background: #000;
+    cursor: pointer;
+    margin: 0 auto;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.button:hover {
+    background: #ddd;
+    color: #000;
+}
+#fileElem {
+    display: none;
 }
 @media (max-width: 1200px) {
     .left {

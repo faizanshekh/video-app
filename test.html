@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaveSurfer.js Video Example</title>
+    <!-- Include WaveSurfer.js library -->
+    <script src="https://unpkg.com/wavesurfer.js"></script>
+</head>
+<body>
+    <h1>WaveSurfer.js Video Example</h1>
+
+    <!-- Container for waveform -->
+    <div id="waveform"></div>
+
+    <!-- HTML video tag -->
+    <video id="videoPlayer" width="640" height="360" controls>
+        <source src="/assets/media/videos/pexels-marc-espejo-6548176 (1080p).mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Play button -->
+    <button id="playButton">Play</button>
+
+    <!-- Script to initialize WaveSurfer and handle video playback -->
+    <script>
+        // Initialize WaveSurfer
+        var wavesurfer = WaveSurfer.create({
+            container: '#waveform',
+            waveColor: 'violet',
+            progressColor: 'purple'
+        });
+
+        // Load audio file
+        wavesurfer.load('/songs/cs/Kesariya Tera Ishq Hai Piya [128 Kbps]-(SongsPk.com.se).mp3');
+
+        // Video element
+        var videoPlayer = document.getElementById('videoPlayer');
+
+        // Play button
+        var playButton = document.getElementById('playButton');
+        playButton.addEventListener('click', function () {
+            if (wavesurfer.isPlaying()) {
+                wavesurfer.pause();
+                videoPlayer.pause();
+                playButton.innerHTML = 'Play';
+            } else {
+                wavesurfer.play();
+                videoPlayer.play();
+                playButton.innerHTML = 'Pause';
+            }
+        });
+
+        // Sync WaveSurfer playback with video
+        wavesurfer.on('play', function () {
+            videoPlayer.play();
+            playButton.innerHTML = 'Pause';
+        });
+
+        wavesurfer.on('pause', function () {
+            videoPlayer.pause();
+            playButton.innerHTML = 'Play';
+        });
+
+        videoPlayer.addEventListener('play', function () {
+            wavesurfer.play();
+        });
+
+        videoPlayer.addEventListener('pause', function () {
+            wavesurfer.pause();
+        });
+    </script>
+
+</body>
+</html>

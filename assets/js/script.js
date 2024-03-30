@@ -78,9 +78,15 @@ async function mainSongs() {
             console.log(currentSong);
             currentSong.play();
             play2.src = "/assets/media/img/pause.svg";
+            CurrVideo.play();
+            play.src = "/assets/media/img/pause.svg";
+
+
         } else {
             currentSong.pause();
             play2.src = "/assets/media/img/play.svg";
+            CurrVideo.pause();
+            play.src = "/assets/media/img/play.svg";
         }
     });
 
@@ -125,14 +131,13 @@ async function getVideos(folder) {
             videoUL.innerHTML +
             `
             <div class="row">
-            <div class="col-md-6 p-2">
+            <div class="col-md-12">
             <a href="javascript:void(0)"> <video class="videoItem" preload="auto" width="100%"  data-setup="{}">
-            <source src="${video}"  class="video-src" type="video/mp4">
-           
+            <source src="${video}" class="video-src" type="video/mp4">
             </video></a>
             </div>
-           
             </div>
+         
         `;
     }
     return videos;
@@ -151,16 +156,15 @@ async function mainVideos() {
         }
     });
 
-    var videoItems = document.querySelectorAll(".videoItem");
-
-    videoItems.forEach(videoItem => {
-        videoItem.addEventListener("click", () => {
-            let src = videoItem.querySelector(".video-src").src;
-            CurrVideo.src = src;
-            localStorage.setItem("video", JSON.stringify({ Src: CurrVideo.src }));
+        var videoItems = document.querySelectorAll(".videoItem");
+        videoItems.forEach(videoItem => {
+            videoItem.addEventListener("click", () => {
+                event.stopPropagation();    
+                let src = videoItem.querySelector(".video-src").src;
+                CurrVideo.src = src;
+                // localStorage.setItem("video", JSON.stringify({ Src: CurrVideo.src }));
+            });
         });
-    });
-
     // Listen for timeupdate event
     CurrVideo.addEventListener("timeupdate", () => {
         document.querySelector(".videoTime").innerHTML = `${secondsToMinutesSeconds(CurrVideo.currentTime)} / ${secondsToMinutesSeconds(CurrVideo.duration)}`;
