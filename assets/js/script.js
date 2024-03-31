@@ -1,4 +1,7 @@
 let play = document.getElementById("play");
+
+
+
 let CurrVideo = document.getElementById("video");
 
 let videos;
@@ -46,8 +49,8 @@ async function getSongs(folder) {
             `<li id="playList">
             <img class="invert" width="34" src="/assets/media/img/music.svg" alt="">
             
-                            <div class="info d-flex justify-content-around align-items-center">
-                                <div> ${song.slice(31, 53).replaceAll("%20", " ")}</div>
+                            <div class="info d-flex justify-content-between align-items-center">
+                                <div class="ml-2"> ${song.slice(31, 90).replaceAll("%", " ").replaceAll("20", " ")}</div>
                                  <img class="invert" id="play2"  width="28" src="/assets/media/img/play.svg" alt="">
                             </div>
                           </li>`;
@@ -64,28 +67,25 @@ async function getSongs(folder) {
     return songs;
 }
 
-
-
 async function mainSongs() {
     // Get the list of all the songs
     await getSongs("songs/cs");
     // playMusic(songs[0], true)
-
+    var playList = document.querySelector("#playList")
+    var play2 = document.getElementById("play2");
     // Attach an event listener to play, next and previous
     playList.addEventListener("click", () => {
         if (currentSong.paused) {
             currentSong.src = songs[0];
             console.log(currentSong);
             currentSong.play();
-            play2.src = "/assets/media/img/pause.svg";
             CurrVideo.play();
+            play2.src = "/assets/media/img/pause.svg";
             play.src = "/assets/media/img/pause.svg";
-
-
         } else {
             currentSong.pause();
-            play2.src = "/assets/media/img/play.svg";
             CurrVideo.pause();
+            play2.src = "/assets/media/img/play.svg";
             play.src = "/assets/media/img/play.svg";
         }
     });
@@ -130,10 +130,15 @@ async function getVideos(folder) {
         videoUL.innerHTML =
             videoUL.innerHTML +
             `
-            <div class="row">
-            <div class="col-md-12">
-            <a href="javascript:void(0)"> <video class="videoItem" preload="auto" width="100%"  data-setup="{}">
-            <source src="${video}" class="video-src" type="video/mp4">
+            <div class="row ">
+            <div class="col-md-6 pr-2">
+            <a href="javascript:void(0)"> <video class="videoItem"  preload="auto" width="100%"  controls data-setup="{}">
+            <source src="${video}" class="video-src"  type="video/mp4">
+            </video></a>
+            </div>
+            <div class="col-md-6 pl-2">
+            <a href="javascript:void(0)"> <video class="videoItem"  preload="auto" width="100%"  controls data-setup="{}">
+            <source src="${video}" class="video-src"  type="video/mp4">
             </video></a>
             </div>
             </div>
@@ -156,15 +161,15 @@ async function mainVideos() {
         }
     });
 
-        var videoItems = document.querySelectorAll(".videoItem");
-        videoItems.forEach(videoItem => {
-            videoItem.addEventListener("click", () => {
-                event.stopPropagation();    
-                let src = videoItem.querySelector(".video-src").src;
-                CurrVideo.src = src;
-                // localStorage.setItem("video", JSON.stringify({ Src: CurrVideo.src }));
-            });
+    var videoItems = document.querySelectorAll(".videoItem");
+    videoItems.forEach((videoItem) => {
+        videoItem.addEventListener("click", () => {
+            event.stopPropagation();
+            let src = videoItem.querySelector(".video-src").src;
+            CurrVideo.src = src;    
+            // localStorage.setItem("video", JSON.stringify({ Src: CurrVideo.src }));
         });
+    });
     // Listen for timeupdate event
     CurrVideo.addEventListener("timeupdate", () => {
         document.querySelector(".videoTime").innerHTML = `${secondsToMinutesSeconds(CurrVideo.currentTime)} / ${secondsToMinutesSeconds(CurrVideo.duration)}`;

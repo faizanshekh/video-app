@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>ApnaSong - Web Player: Music for everyone</title>
+        <link rel="icon" href="/fav.png" type="image/icon type" />
+        <script src="https://unpkg.com/wavesurfer.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous" />
+        <link rel="stylesheet" href="/assets/css/style.css" />
+        <link rel="stylesheet" href="/assets/css/utility.css" />
+    </head>
+
+    <body>
+        <div class="container-fluid ">
+            <div class="row flex-grow-1 bg-black">
+                <div class="col-md-3 left">
+                    <div class="close">
+                        <img width="30" class="invert" src="/assets/media/img/close.svg" alt="" />
+                    </div>
+                    <div class="library bg-grey px-1">
+                        <div class="heading d-flex align-items-center">
+                            <img class="invert" src="/assets/media/img/playlist.svg" alt="" />
+                            <h5 class="mb-0 ml-1">
+                                Assets
+                            </h5>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 d-flex justify-content-center">
+                                <div class="card mx-2">
+                                    <!-- <label for="videoInput" class="upload-icon text-center">
+                                        <input type="file" id="videoInput" accept="video/*" class="d-none" />
+                                        <span>
+                                            Upload Video
+                                        </span>
+                                    </label> -->
+                                    <div id="drop-area">
+                                        <form class="my-form">
+                                            <input type="file" id="fileElem" multiple accept="video/*" onchange="handleFiles(this.files)">
+                                            <label class="button" for="fileElem">Drop some files</label>
+                                        </form>
+                                        <progress id="progress-bar" max=100 value=0></progress>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="videoList">
+                            <ul class="mb-0 ">
+                                <!-- Your list items here -->
+                            </ul>
+
+                        </div>
+                            <div class="songList">
+                                <ul>
+                                    <!-- Your list items here -->
+                                </ul>
+                            </div>
+                    </div>
+                </div>
+                <div class="col-md-6 right bg-grey">
+                    <div class="nav">
+                        <div class="hamburgerContainer">
+                            <img width="40" class="invert hamburger" src="/assets/media/img/hamburger.svg" alt="" />
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <!-- <button class="signupbtn">Sign up</button>
+                        <button class="loginbtn">Log in</button> -->
+                    </div>
+                    <div class="heading d-flex align-items-center">
+                        <img class="invert" src="/assets/media/img/playlist.svg" alt="" />
+                        <h5 class="mb-0 ml-1">
+                            Videos
+                        </h5>
+                    </div>
+                    <!-- <h1 class="p-0">ApnaSong Playlists</h1> -->
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="card">
+                                <div class="card-body">
+                                  
+                                          <div  id="gallery"> 
+                                            <video id="video"   preload="auto"  width="100%"  data-setup="{}">
+                                                <source src="/assets/media/videos/pexels-marc-espejo-6548176 (1080p).mp4" type="video/mp4" >
+                                              </video>
+                                          </div>
+                                        
+                                    <!-- <div id="videoContainer"></div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 left">
+                    <!-- <div class="home bg-grey rounded mb-1 p-3">
+                    <ul>
+                        <li><img class="invert" src="/assets/media/img/home.svg" alt="home">Export</li>
+                    </ul>
+                </div> -->
+                    <div class="library bg-grey">
+                        <div class="heading d-flex align-items-center">
+                            <img class="invert" src="/assets/media/img/playlist.svg" alt="" />
+                            <h5 class="mb-0 ml-1">
+                                Properties
+                            </h5>
+                        </div>
+                        <!-- <div class="songList">
+                            <ul></ul>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 p-0">
+                    <div class="playbar">
+                       
+                        <div class="abovebar">
+                         
+                            <div class="volume ml-2">
+                                <img width="25" src="/assets/media/img/volume.svg" alt="" >
+                                <div class="range">
+                                    <input type="range" name="volume" id="">
+                                </div>
+                            </div> 
+                            <!-- <div class="seekbar">
+                                <div class="circle">
+                                </div>
+                            </div> -->
+                          
+                            
+                            <div class="songbuttons">
+                                <img width="35" id="previous" src="/assets/media/img/prevsong.svg" alt="" />
+                                <img width="35" id="play"  src="/assets/media/img/play.svg" alt="" />
+                                <img width="35" id="next" src="/assets/media/img/nextsong.svg" alt="" />
+                            </div>
+                         
+                            <div class="timevol">
+
+                       
+                                <div class="videoTime invert">
+                                    00:00 / 00:00
+                                </div> 
+                                 
+                            </div>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="row fixed-bottom">
+                <div class="col-md-12 bg-black" >
+                    <div id="waveform"></div>
+                </div>
+            </div>
+       
+        </div>
+        <script>
+            let filesDone = 0;
+            let filesToDo = 0;
+            let progressBar = document.getElementById('progress-bar');
+            let uploadProgress = [];
+    
+            let dropArea = document.getElementById('drop-area');
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, preventDefaults, false);
+            });
+    
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+    
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropArea.addEventListener(eventName, highlight, false);
+            });
+    
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, unhighlight, false);
+            });
+    
+            function highlight(e) {
+                dropArea.classList.add('highlight');
+            }
+    
+            function unhighlight(e) {
+                dropArea.classList.remove('highlight');
+            }
+    
+            dropArea.addEventListener('drop', handleDrop, false);
+    
+            function handleDrop(e) {
+                let dt = e.dataTransfer;
+                let files = dt.files;
+    
+                handleFiles(files);
+            }
+    
+            function handleFiles(files) {
+                files = [...files];
+                initializeProgress(files.length);
+                files.forEach(uploadFile);
+                files.forEach(previewFile);
+            }
+    
+            function uploadFile(file, i) {
+                let url = 'YOUR URL HERE';
+                let xhr = new XMLHttpRequest();
+                let formData = new FormData();
+                xhr.open('POST', url, true);
+    
+                xhr.upload.addEventListener("progress", function(e) {
+                    updateProgress(i, (e.loaded * 100.0 / e.total) || 100);
+                });
+    
+                xhr.addEventListener('readystatechange', function(e) {
+                    if (xhr.readyState == 4 && xhr.status == 200) {
+                        // Done. Inform the user
+                    }
+                    else if (xhr.readyState == 4 && xhr.status != 200) {
+                        // Error. Inform the user
+                    }
+                });
+    
+                formData.append('file', file);
+                xhr.send(formData);
+            }
+    
+            function initializeProgress(numFiles) {
+                progressBar.value = 0;
+                uploadProgress = [];
+    
+                for(let i = numFiles; i > 0; i--) {
+                    uploadProgress.push(0);
+                }
+            }
+    
+            function updateProgress(fileNumber, percent) {
+                uploadProgress[fileNumber] = percent;
+                let total = uploadProgress.reduce((tot, curr) => tot + curr, 0) / uploadProgress.length;
+                progressBar.value = total;
+            }
+    
+            function previewFile(file) {
+        let reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onloadend = function() {
+            let video = document.getElementById('video');
+            video.src = reader.result;
+            document.getElementById('gallery').appendChild(video);
+               // video.classList.add('videoItem')
+            // video.style.marginBottom = '10px'; 
+            // video.preload = 'auto'; 
+            // // video.getElementsByClassName('videoItem')
+            // // video.setAttribute('id', 'gallery')
+            
+            // let source = document.createElement('source');
+            // source.src = reader.result;
+            // source.classList.add('video-src')
+            // source.type = 'video/mp4';
+            // video.appendChild(source); 
+        }
+    }
+    
+        </script>
+        <!-- <script>
+            document.getElementById("videoInput").addEventListener("change", function () {
+                var input = this;
+                var CurrVideo = document.getElementById("video");
+
+                if (input.files && input.files[0]) {
+                    var reader = new FileReader();
+
+                    reader.onload = function (e) {
+                        CurrVideo.src = e.target.result;
+                    };
+
+                    reader.readAsDataURL(input.files[0]);
+                } else {
+                    container.innerHTML = "Please select an image.";
+                }
+            });
+          
+        </script> -->
+        <script>
+            // Initialize WaveSurfer
+            var wavesurfer = WaveSurfer.create({
+                container: '#waveform',
+                waveColor: 'white',
+                progressColor: 'white'
+            });
+    
+            // Load audio file
+            wavesurfer.load('/songs/cs/Kesariya Tera Ishq Hai Piya [128 Kbps]-(SongsPk.com.se).mp3');
+    
+
+            // Sync WaveSurfer playback with video
+            wavesurfer.on('play', function () {
+                video.play();
+                play.innerHTML = 'Pause';
+            });
+    
+            wavesurfer.on('pause', function () {
+                video.pause();
+                play.innerHTML = 'Play';
+            });
+    
+            video.addEventListener('play', function () {
+                wavesurfer.play();
+            });
+    
+            video.addEventListener('pause', function () {
+                wavesurfer.pause();
+            });
+        </script>
+        <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+        <script src="/assets/js/script.js"></script>
+    </body>
+</html>
