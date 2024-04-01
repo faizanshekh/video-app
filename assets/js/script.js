@@ -1,7 +1,5 @@
 let play = document.getElementById("play");
 
-
-
 let CurrVideo = document.getElementById("video");
 
 let videos;
@@ -46,14 +44,13 @@ async function getSongs(folder) {
     for (const song of songs) {
         songUL.innerHTML =
             songUL.innerHTML +
-            `<li id="playList">
+            `  <li >
             <img class="invert" width="34" src="/assets/media/img/music.svg" alt="">
-            
-                            <div class="info d-flex justify-content-between align-items-center">
-                                <div class="ml-2"> ${song.slice(31, 90).replaceAll("%", " ").replaceAll("20", " ")}</div>
-                                 <img class="invert" id="play2"  width="28" src="/assets/media/img/play.svg" alt="">
-                            </div>
-                          </li>`;
+            <div class="info d-flex justify-content-between align-items-center">
+                <div class="ml-2">${song.slice(31, 90).replaceAll("%", " ").replaceAll("20", " ")}</div>
+                <img class="playButton" width="28" src="/assets/media/img/play.svg" alt="">
+            </div>
+        </li>`;
     }
 
     // Attach an event listener to each song
@@ -71,24 +68,46 @@ async function mainSongs() {
     // Get the list of all the songs
     await getSongs("songs/cs");
     // playMusic(songs[0], true)
-    var playList = document.querySelector("#playList")
-    var play2 = document.getElementById("play2");
-    // Attach an event listener to play, next and previous
-    playList.addEventListener("click", () => {
-        if (currentSong.paused) {
-            currentSong.src = songs[0];
-            console.log(currentSong);
-            currentSong.play();
-            CurrVideo.play();
-            play2.src = "/assets/media/img/pause.svg";
-            play.src = "/assets/media/img/pause.svg";
-        } else {
-            currentSong.pause();
-            CurrVideo.pause();
-            play2.src = "/assets/media/img/play.svg";
-            play.src = "/assets/media/img/play.svg";
+
+    const playList = document.getElementById("playList");
+    const playButtons = playList.querySelectorAll(".playButton");
+
+    let currentSongIndex = -1;
+    let isPlaying = false;
+
+    function playSong(index) {
+        if (currentSong.src !== songs[index]) {
+            currentSong.src = songs[index];
         }
+        
+        if (isPlaying) {
+            currentSong.pause();
+            isPlaying = false;
+            playButtons[index].src = "/assets/media/img/play.svg";
+        } else {
+            currentSong.play();
+            isPlaying = true;
+            playButtons[index].src = "/assets/media/img/pause.svg";
+        }
+    }
+
+    playButtons.forEach((button, index) => {
+        button.addEventListener("click", () => {
+            if (currentSongIndex !== index) {
+                // Reset previous button to play icon if a new song is selected
+                if (currentSongIndex !== -1) {
+                    playButtons[currentSongIndex].src = "/assets/media/img/play.svg";
+                }
+                
+                currentSongIndex = index;
+                playSong(currentSongIndex);
+            } else {
+                playSong(currentSongIndex);
+            }
+        });
     });
+
+
 
     // Listen for timeupdate event
     // currentSong.addEventListener("timeupdate", () => {
@@ -132,12 +151,12 @@ async function getVideos(folder) {
             `
             <div class="row ">
             <div class="col-md-6 pr-2">
-            <a href="javascript:void(0)"> <video class="videoItem"  preload="auto" width="100%"  controls data-setup="{}">
+            <a href="javascript:void(0)"> <video class="videoItem"  preload="auto" width="100%"   data-setup="{}">
             <source src="${video}" class="video-src"  type="video/mp4">
             </video></a>
             </div>
             <div class="col-md-6 pl-2">
-            <a href="javascript:void(0)"> <video class="videoItem"  preload="auto" width="100%"  controls data-setup="{}">
+            <a href="javascript:void(0)"> <video class="videoItem"  preload="auto" width="100%"   data-setup="{}">
             <source src="${video}" class="video-src"  type="video/mp4">
             </video></a>
             </div>
