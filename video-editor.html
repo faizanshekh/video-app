@@ -33,6 +33,7 @@
                                             <label class="button" for="fileElem">Drop some files</label>
                                         </form>
                                         <progress id="progress-bar" max="100" value="0"></progress>
+
                                     </div>
                                 </div>
                             </div>
@@ -187,6 +188,7 @@
 
                 xhr.upload.addEventListener("progress", function (e) {
                     updateProgress(i, (e.loaded * 100.0) / e.total || 100);
+
                 });
 
                 xhr.addEventListener("readystatechange", function (e) {
@@ -215,7 +217,7 @@
                 let total = uploadProgress.reduce((tot, curr) => tot + curr, 0) / uploadProgress.length;
                 progressBar.value = total;
             }
-
+            let count = 0;
             function previewFile(file) {
                 let reader = new FileReader();
                 reader.readAsDataURL(file);
@@ -225,6 +227,11 @@
                     document.querySelector(".circle").style.left ='0%';
                     play.src = "/assets/media/img/play.svg";
                     document.getElementById("gallery").appendChild(video);
+                    // let seekbar = document.querySelector(".seekbar");
+                    // seekbar.style.backgroundImage = "url('assets/media/img/seekbarimg-mp4.png')";
+                    // seekbar.style.backgroundSize = 'contain'
+                    createNewSeekBar(); 
+
                     // video.classList.add('videoItem')
                     // video.style.marginBottom = '10px';
                     // video.preload = 'auto';
@@ -238,6 +245,11 @@
                     // video.appendChild(source);
                 };
             }
+            function createNewSeekBar() {
+            let div = document.createElement("div");
+            div.classList.add("seekbar-2"); // You can keep the class name as "seekbar" for all seek bars if you want
+            document.querySelector(".seekbar").appendChild(div); // Assuming ".seekbar-container" is the container where you want to append the seek bars
+        }
         </script>
         <!-- <script>
                 document.getElementById("videoInput").addEventListener("change", function () {

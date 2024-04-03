@@ -84,10 +84,15 @@ async function mainSongs() {
             currentSong.pause();
             isPlaying = false;
             playButtons[index].src = "/assets/media/img/play.svg";
+            CurrVideo.pause();
+            play.src = "/assets/media/img/play.svg";
         } else {
             currentSong.play();
             isPlaying = true;
             playButtons[index].src = "/assets/media/img/pause.svg";
+            CurrVideo.play();
+            play.src = "/assets/media/img/pause.svg";
+          
         }
     }
 
@@ -97,6 +102,8 @@ async function mainSongs() {
                 // Reset previous button to play icon if a new song is selected
                 if (currentSongIndex !== -1) {
                     playButtons[currentSongIndex].src = "/assets/media/img/play.svg";
+                   
+               
                 }
                 
                 currentSongIndex = index;

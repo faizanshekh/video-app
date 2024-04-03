@@ -193,12 +193,11 @@ body {
     position: fixed;
     bottom: 0;
     border-top: 1px solid #ccc; 
-    /* filter: invert(1); */
     background: #ffffff;
     width: 100%;
     padding: 12px;
-    /* width: 70vw; */
     min-height: 40px;
+    overflow-y: scroll;
 }
 
 .songbuttons {
@@ -274,10 +273,20 @@ body {
     background-size: contain;
     position: absolute;
     top: 50%;
-    margin: 6px 0px;
+    margin: 20px 0px;
     cursor: pointer;
 }
 
+.seekbar-2 {
+    height: 40px;
+    width: 100%;
+    background-image: url(/assets/media/img/seekbarimg-mp4.png);
+    background-size: contain;
+    position: absolute;
+    top: 50%;
+    margin: 30px 0px;
+    cursor: pointer;
+}
 .circle {
     width: 2px;
     height: 96px;
@@ -327,7 +336,7 @@ body {
     justify-content: space-between;
     margin: 20px 0;
     width: 100%;
-    height: 20vh;
+    height: 10vh;
 }
 .library {
     height: 50vh;
@@ -417,6 +426,10 @@ p {
     .seekbar {
         width: calc(100vw - 120px);
     }
+    .seekbar-2 {
+        width: calc(100vw - 120px);
+    }
+
 
     .hamburger {
         display: block;
