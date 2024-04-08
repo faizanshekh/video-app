@@ -269,18 +269,21 @@ body {
 .seekbar {
     height: 40px;
     width: 98%;
-    background-image: url(/assets/media/img/seekbarimg-mp4.png);
+    /* background-image: url(/assets/media/img/seekbarimg-mp4.png); */
+    background: #ccc;
     background-size: contain;
     position: absolute;
     top: 50%;
-    margin: 20px 0px;
+    margin: 15px 0px;
     cursor: pointer;
 }
 
 .seekbar-2 {
     height: 40px;
     width: 100%;
-    background-image: url(/assets/media/img/seekbarimg-mp4.png);
+    /* background-image: url(/assets/media/img/seekbarimg-mp4.png); */
+    background: #ccc;
+
     background-size: contain;
     position: absolute;
     top: 50%;
@@ -289,15 +292,17 @@ body {
 }
 .circle {
     width: 2px;
-    height: 96px;
+    height: 60px;
     /* border-radius: 13px; */
     /* background-color: #ff8000; */
     position: relative;
-    bottom: 30px;
+    bottom: 12px;
     left: 0%;
     transition: left 0.5s;
 }
-
+.library video{
+    border-radius: 12px;
+}
 .songbuttons img {
     cursor: pointer;
 }
@@ -336,7 +341,7 @@ body {
     justify-content: space-between;
     margin: 20px 0;
     width: 100%;
-    height: 10vh;
+    height: 12vh;
 }
 .library {
     height: 50vh;

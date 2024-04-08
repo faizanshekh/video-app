@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trim and Split Video</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        #videoPlayer {
+            width: 80%;
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<video id="videoPlayer" controls>
+    <source src="/assets/media/videos/20433217-hd_1920_1080_30fps.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+<br>
+<label for="startTime">Start Time (in seconds):</label>
+<input type="number" id="startTime">
+
+<label for="endTime">End Time (in seconds):</label>
+<input type="number" id="endTime">
+
+<button onclick="trimVideo()">Trim Video</button>
+
+<script>
+    const video = document.getElementById('videoPlayer');
+    const startTimeInput = document.getElementById('startTime');
+    const endTimeInput = document.getElementById('endTime');
+
+    function trimVideo() {
+        const startTime = parseFloat(startTimeInput.value);
+        const endTime = parseFloat(endTimeInput.value);
+
+        if (startTime >= 0 && endTime > startTime && endTime <= video.duration) {
+            video.currentTime = startTime;
+            video.play();
+
+            setTimeout(() => {
+                video.pause();
+                video.currentTime = endTime;
+            }, (endTime - startTime) * 1000);
+        } else {
+            alert('Please enter valid start and end times.');
+        }
+    }
+</script>
+
+</body>
+</html>

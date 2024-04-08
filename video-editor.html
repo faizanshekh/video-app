@@ -106,12 +106,58 @@
                 <div class="col-lg-12 p-0">
                     <div class="playbar">
                         <div class="abovebar">
+                            <div class="trim">
+                              
+                                <a type="button" href="javascript:void(0)" class="fs-1 text-dark"  data-toggle="modal" data-target="#exampleModalCenter">
+                                    <span>
+                                        <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        class="sc-leHGUY bhNDSU"
+                                      >
+                                        <path
+                                          d="M6 9C7.65685 9 9 7.65685 9 6C9 4.34315 7.65685 3 6 3C4.34315 3 3 4.34315 3 6C3 7.65685 4.34315 9 6 9Z"
+                                          stroke="currentColor"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                        ></path>
+                                        <path
+                                          d="M6 21C7.65685 21 9 19.6569 9 18C9 16.3431 7.65685 15 6 15C4.34315 15 3 16.3431 3 18C3 19.6569 4.34315 21 6 21Z"
+                                          stroke="currentColor"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                        ></path>
+                                        <path
+                                          d="M20 4L8.12 15.88"
+                                          stroke="currentColor"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                        ></path>
+                                        <path
+                                          d="M14.47 14.48L20 20"
+                                          stroke="currentColor"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                        ></path>
+                                        <path
+                                          d="M8.12 8.12L12 12"
+                                          stroke="currentColor"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                        ></path></svg>
+                                    </span>
+                                </a>
+                            </div>
                             <div class="volume ">
                                 <img width="25" src="/assets/media/img/volume.svg" alt="" />
                                 <div class="range">
                                     <input type="range" name="volume" id="" />
                                 </div>
                             </div>
+                         
                             <div class="seekbar">
                                 <div class="circle bg-primary"></div>
                             </div>
@@ -132,6 +178,56 @@
                 </div>
             </div>
         </div>
+        <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <div class="modal-body">
+                    <label for="startTime">Start Time (in seconds):</label>
+                    <input type="number" id="startTime">
+                    
+                    <label for="endTime">End Time (in seconds):</label>
+                    <input type="number" id="endTime">
+                    
+                  <script>
+                    const video = document.getElementById('video');
+                    const startTimeInput = document.getElementById('startTime');
+                    const endTimeInput = document.getElementById('endTime');
+                
+                    function trimVideo() {
+                        const startTime = parseFloat(startTimeInput.value);
+                        const endTime = parseFloat(endTimeInput.value);
+                
+                        if (startTime >= 0 && endTime > startTime && endTime <= video.duration) {
+                            video.currentTime = startTime;
+                            video.play();
+                
+                            setTimeout(() => {
+                                video.pause();
+                                video.currentTime = endTime;
+                            }, (endTime - startTime) * 1000);
+                            
+                        } else {
+                            alert('Please enter valid start and end times.');
+                        }
+                    }
+                    
+                </script>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                  <button class="btn btn-dark " onclick="trimVideo()">Trim Video</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
         <script>
             let filesDone = 0;
             let filesToDo = 0;

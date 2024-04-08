@@ -190,7 +190,7 @@ async function mainVideos() {
     var videoItems = document.querySelectorAll(".videoItem");
     videoItems.forEach((videoItem) => {
         videoItem.addEventListener("click", () => {
-            event.stopPropagation();
+            e.stopPropagation();
             let src = videoItem.querySelector(".video-src").src;
             CurrVideo.src = src;    
             // localStorage.setItem("video", JSON.stringify({ Src: CurrVideo.src }));
@@ -200,6 +200,11 @@ async function mainVideos() {
     CurrVideo.addEventListener("timeupdate", () => {
         document.querySelector(".videoTime").innerHTML = `${secondsToMinutesSeconds(CurrVideo.currentTime)} / ${secondsToMinutesSeconds(CurrVideo.duration)}`;
         document.querySelector(".circle").style.left = (CurrVideo.currentTime / CurrVideo.duration) * 100 + "%";
+    });
+    // Change image to "pause" icon when video ends
+    CurrVideo.addEventListener("ended", () => { 
+        // Change the image source to the "pause" icon
+        play.src = "/assets/media/img/play.svg";
     });
 
     // Add an event listener to seekbar
