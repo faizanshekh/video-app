@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bootstrap Layout Example</title>
+    <!-- Include Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            color: #fff !important;
+        }
+        .card {
+            color: #fff !important;
+            background: #444;
+            border-top: 2px solid;
+            border-left: none ;
+            border-right: none;
+            border-bottom: none;
+            border-image: linear-gradient(90deg, #5a0af8, #0cdafb, #19e315, #f2c116, #ff4f10, #ff0c20) 1;
+        }
+        .rainbow{
+  background-color: #343A40;
+  border-radius: 4px;  
+  color: #fff;
+  cursor: pointer;
+  padding: 8px 16px;
+  text-decoration: none;
+  
+}.rainbow-1:hover{
+   background-image: linear-gradient(90deg, #00C0FF 0%, #FFCF00 49%, #FC4F4F 80%, #00C0FF 100%);
+   animation:slidebg 5s linear infinite;
+  text-decoration: none;
+
+}
+.raise:hover,
+.raise:focus {
+  box-shadow: 0 0.5em 0.5em -0.4em var(--hover);
+  transform: translateY(-0.25em);
+}
+/* Button styling */
+.raise {
+  --color: #ffa260;
+  --hover: #ffc08a;
+}
+button {  
+  color: var(--color);
+  transition: 0.25s;
+  background: none;
+  border: 2px solid;
+  font: inherit;
+  line-height: 1;
+  margin: 0.5em;
+  padding: 0.70em 2em;
+}
+
+button:hover,
+button:focus { 
+  border-color: var(--hover);
+  color: #fff;
+}
+
+@keyframes slidebg {
+  to {
+    background-position:20vw;
+  }
+}
+.neon-button{
+    position: relative;
+    display: inline-block;
+    padding: 25px 30px;
+    color: #03e9f4;
+    text-decoration: none !important;
+    text-transform: uppercase;
+    transition: 0.5s;
+    letter-spacing: 4px;
+    overflow: hidden;
+    filter: hue-rotate(180deg);
+}
+
+.neon-button:hover{
+    background: #03e9f4;
+    color: #050801;
+    box-shadow: 0 0 5px #03e9f4,
+                0 0 25px #03e9f4,
+                0 0 50px #03e9f4,
+                0 0 200px #03e9f4;
+    -webkit-box-reflect:below 1px linear-gradient(transparent, #0005);
+}
+
+.neon-button span{
+    position: absolute;
+    display: block;
+}
+
+.neon-button span:nth-child(1){
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg,transparent,#03e9f4);
+    animation: animate1 1s linear infinite;
+}
+
+@keyframes animate1{
+    0%{
+        left: -100%;
+    }
+    50%,100%{
+        left: 100%;
+    }
+}
+
+.neon-button span:nth-child(2){
+    top: -100%;
+    right: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg,transparent,#03e9f4);
+    animation: animate2 1s linear infinite;
+    animation-delay: 0.25s;
+}
+
+@keyframes animate2{
+    0%{
+        top: -100%;
+    }
+    50%,100%{
+        top: 100%;
+    }
+}
+
+.neon-button span:nth-child(3){
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(270deg,transparent,#03e9f4);
+    animation: animate3 1s linear infinite;
+    animation-delay: 0.50s;
+}
+
+@keyframes animate3{
+    0%{
+        right: -100%;
+    }
+    50%,100%{
+        right: 100%;
+    }
+}
+
+.neon-button span:nth-child(4){
+    bottom: -100%;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(360deg,transparent,#03e9f4);
+    animation: animate4 1s linear infinite;
+    animation-delay: 0.75s;
+}
+
+@keyframes animate4{
+    0%{
+        bottom: -100%;
+    }
+    50%,100%{
+        bottom: 100%;
+    }
+}
+.thirdRow button {
+  margin: 20px 0;
+}
+.custom-btn {
+  width: 130px;
+  height: 40px;
+  color: #fff;
+  border-radius: 5px;
+  padding: 10px 25px;
+  font-family: 'Lato', sans-serif;
+  font-weight: 500;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  display: inline-block;
+   box-shadow:inset 2px 2px 2px 0px rgba(255,255,255,.5),
+   7px 7px 20px 0px rgba(0,0,0,.1),
+   4px 4px 5px 0px rgba(0,0,0,.1);
+  outline: none;
+}
+
+/* 8 */
+.btn-8 {
+  background-color: #f0ecfc;
+background-image: linear-gradient(315deg, #f0ecfc 0%, #c797eb 74%);
+  line-height: 42px;
+  padding: 0;
+  border: none;
+}
+.btn-8 span {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.btn-8:before,
+.btn-8:after {
+  position: absolute;
+  content: "";
+  right: 0;
+  bottom: 0;
+  background: #c797eb;
+  /*box-shadow:  4px 4px 6px 0 rgba(255,255,255,.5),
+              -4px -4px 6px 0 rgba(116, 125, 136, .2), 
+    inset -4px -4px 6px 0 rgba(255,255,255,.5),
+    inset 4px 4px 6px 0 rgba(116, 125, 136, .3);*/
+  transition: all 0.3s ease;
+}
+.btn-8:before{
+   height: 0%;
+   width: 2px;
+}
+.btn-8:after {
+  width: 0%;
+  height: 2px;
+}
+.btn-8:hover:before {
+  height: 100%;
+}
+.btn-8:hover:after {
+  width: 100%;
+}
+.btn-8:hover{
+  background: transparent;
+}
+.btn-8 span:hover{
+  color: #c797eb;
+}
+.btn-8 span:before,
+.btn-8 span:after {
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  background: #c797eb;
+  /*box-shadow:  4px 4px 6px 0 rgba(255,255,255,.5),
+              -4px -4px 6px 0 rgba(116, 125, 136, .2), 
+    inset -4px -4px 6px 0 rgba(255,255,255,.5),
+    inset 4px 4px 6px 0 rgba(116, 125, 136, .3);*/
+  transition: all 0.3s ease;
+}
+.btn-8 span:before {
+  width: 2px;
+  height: 0%;
+}
+.btn-8 span:after {
+  height: 2px;
+  width: 0%;
+}
+.btn-8 span:hover:before {
+  height: 100%;
+}
+.btn-8 span:hover:after {
+  width: 100%;
+}
+  
+
+        </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="row">
+
+        <!-- First Column -->
+        <div class="col-12 col-lg-3 mb-4 first-card ">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Tall Card</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque cum vel nisi ad incidunt, perferendis autem,</p>
+                    <p>quis amet deserunt dolorum repellendus unde accusamus veniam totam quasi harum voluptates illo at.</p> 
+                    <a href="#" class="neon-button">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        Neon button
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+   <!-- Second Column -->
+   <div class="col-12 col-lg-9">
+    <div class="row">
+        <div class="col-12 col-lg-4 mb-3">
+            <!-- Card 1 -->
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Card 1</h5>
+                    <p class="card-text">This is card 1 in the second column.</p>
+                    <a class="rainbow rainbow-1">Click Me!</a>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4 mb-3">
+            <!-- Card 1 -->
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Card 1</h5>
+                    <p class="card-text">This is card 1 in the second column.</p>
+                    <a class="rainbow rainbow-1">Click Me!</a>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4 mb-3">
+            <!-- Card 1 -->
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Card 1</h5>
+                    <p class="card-text">This is card 1 in the second column.</p>
+                    <a class="rainbow rainbow-1">Click Me!</a>
+
+                </div>
+            </div>
+        </div>
+        <!-- Repeat for other cards... -->
+    </div>
+    <div class="row">
+        <div class="col-12 col-lg-4 mb-3">
+            <!-- Card 1 -->
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Card 1</h5>
+                    <p class="card-text">This is card 1 in the second column.</p>
+                    <button class="raise">Raise</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4 mb-3">
+            <!-- Card 1 -->
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Card 1</h5>
+                    <p class="card-text">This is card 1 in the second column.</p>
+                    <button class="raise">Raise</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4 mb-3">
+            <!-- Card 1 -->
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Card 1</h5>
+                    <p class="card-text">This is card 1 in the second column.</p>
+                    <button class="raise">Raise</button>
+                </div>
+            </div>
+        </div>
+        <!-- Repeat for other cards... -->
+    </div>
+    <div class="row thirdRow">
+        <div class="col-12 col-lg-4 mb-3">
+            <!-- Card 1 -->
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Card 1</h5>
+                    <p class="card-text">This is card 1 in the second column.</p>
+                    <button class="custom-btn btn-8"><span>Read More8</span></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4 mb-3">
+            <!-- Card 1 -->
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Card 1</h5>
+                    <p class="card-text">This is card 1 in the second column.</p>
+                    <button class="custom-btn btn-8"><span>Read More8</span></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4 mb-3">
+            <!-- Card 1 -->
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Card 1</h5>
+                    <p class="card-text">This is card 1 in the second column.</p>
+                    <button class="custom-btn btn-8"><span>Read More8</span></button>
+                </div>
+            </div>
+        </div>
+        <!-- Repeat for other cards... -->
+    </div>
+    <!-- Repeat for other rows... -->
+</div>
+     
+    </div>
+</div>
+
+<!-- Include Bootstrap JS and Popper.js -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

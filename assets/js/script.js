@@ -189,7 +189,7 @@ async function mainVideos() {
 
     var videoItems = document.querySelectorAll(".videoItem");
     videoItems.forEach((videoItem) => {
-        videoItem.addEventListener("click", () => {
+        videoItem.addEventListener("click", (e) => {
             e.stopPropagation();
             let src = videoItem.querySelector(".video-src").src;
             CurrVideo.src = src;    
