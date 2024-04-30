@@ -25,7 +25,7 @@
                         </div>
                         <div class="row">
                             <div class="col-12 d-flex justify-content-center">
-                                <div class="card ">
+                                <div class="card">
                                     <div id="drop-area">
                                         <form class="my-form">
                                             <input type="file" id="fileElem" multiple accept="video/*" onchange="handleFiles(this.files)" />
@@ -38,10 +38,15 @@
                             </div>
                         </div>
                         <div class="videoList">
-                            <ul class="mb-0">
-                                <!-- Your list items here -->
-                            </ul>
+                            <div class="row">
+                                <div class="col-md-12 p-0">
+                                    <ul class="d-flex  justify-content-between align-items-start mb-0 ml-3" style="overflow-x: scroll;">
+                                        <!-- Video items will be dynamically added here -->
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
+                        
                         <div class="songList" id="playList">
                             <ul>
                                 <!-- Your list items here -->
@@ -59,7 +64,7 @@
                         <!-- <button class="signupbtn">Sign up</button>
                             <button class="loginbtn">Log in</button> -->
                     </div>
-                    <div class="heading d-flex align-items-center">
+                    <div class="heading d-flex align-items-center pb-1">
                         <img src="/assets/media/img/playlist.svg" alt="" />
                         <h5 class="mb-0 ml-1">
                             Videos
@@ -97,15 +102,15 @@
                         </div>
                         <div class="trim">
                               
-                            <a type="button" href="javascript:void(0)" class="fs-1 text-dark"  data-toggle="modal" data-target="#exampleModalCenter">
-                                <span>
+                            <a type="button" href="javascript:void(0)" class="fs-1 text-dark px-3 d-flex  align-items-center "  data-toggle="modal" data-target="#exampleModalCenter">
+                                <span >
                                     <svg
                                     viewBox="0 0 24 24"
                                     fill="none"
                                     xmlns="http://www.w3.org/2000/svg"
                                     width="20"
                                     height="20"
-                                    class="sc-leHGUY bhNDSU"
+                                    class="sc-leHGUY bhNDSU "
                                   >
                                     <path
                                       d="M6 9C7.65685 9 9 7.65685 9 6C9 4.34315 7.65685 3 6 3C4.34315 3 3 4.34315 3 6C3 7.65685 4.34315 9 6 9Z"
@@ -138,6 +143,7 @@
                                       stroke-linejoin="round"
                                     ></path></svg>
                                 </span>
+                                <span class="mb-2 ml-2 font-weight-bold text-decoration-none">Trim</span>
                             </a>
                         </div>
                         <!-- <div class="songList">
@@ -204,153 +210,7 @@
             </div>
           </div>
 
-          <script>
-            const video = document.getElementById('video');
-            const startTimeInput = document.getElementById('startTime');
-            const endTimeInput = document.getElementById('endTime');
-        
-            function trimVideo() {
-                const startTime = parseFloat(startTimeInput.value);
-                const endTime = parseFloat(endTimeInput.value);
-        
-                if (startTime >= 0 && endTime > startTime && endTime <= video.duration) {
-                    video.currentTime = startTime;
-                    // video.play();
-        
-                    setTimeout(() => {
-                        video.pause();
-                        video.currentTime = endTime;
-                    }, (endTime - startTime) * 1000);
-                    modalHide()
-                    
-                } else {
-                    alert('Please enter valid start and end times.');
-                }
-            }
-            function modalHide(){
-            console.log("modalHide");
-            $('#exampleModalCenter').modal('hide');
-        }
-        </script>
-        <script>
-            let filesDone = 0;
-            let filesToDo = 0;
-            let progressBar = document.getElementById("progress-bar");
-            let uploadProgress = [];
-
-            let dropArea = document.getElementById("drop-area");
-            ["dragenter", "dragover", "dragleave", "drop"].forEach((eventName) => {
-                dropArea.addEventListener(eventName, preventDefaults, false);
-            });
-
-            function preventDefaults(e) {
-                e.preventDefault();
-                e.stopPropagation();
-            }
-
-            ["dragenter", "dragover"].forEach((eventName) => {
-                dropArea.addEventListener(eventName, highlight, false);
-            });
-
-            ["dragleave", "drop"].forEach((eventName) => {
-                dropArea.addEventListener(eventName, unhighlight, false);
-            });
-
-            function highlight(e) {
-                dropArea.classList.add("highlight");
-            }
-
-            function unhighlight(e) {
-                dropArea.classList.remove("highlight");
-            }
-
-            dropArea.addEventListener("drop", handleDrop, false);
-
-            function handleDrop(e) {
-                let dt = e.dataTransfer;
-                let files = dt.files;
-
-                handleFiles(files);
-            }
-
-            function handleFiles(files) {
-                files = [...files];
-                initializeProgress(files.length);
-                files.forEach(uploadFile);
-                files.forEach(previewFile);
-            }
-
-            function uploadFile(file, i) {
-                let url = "YOUR URL HERE";
-                let xhr = new XMLHttpRequest();
-                let formData = new FormData();
-                xhr.open("POST", url, true);
-
-                xhr.upload.addEventListener("progress", function (e) {
-                    updateProgress(i, (e.loaded * 100.0) / e.total || 100);
-
-                });
-
-                xhr.addEventListener("readystatechange", function (e) {
-                    if (xhr.readyState == 4 && xhr.status == 200) {
-                        // Done. Inform the user
-                    } else if (xhr.readyState == 4 && xhr.status != 200) {
-                        // Error. Inform the user
-                    }
-                });
-
-                formData.append("file", file);
-                xhr.send(formData);
-            }
-
-            function initializeProgress(numFiles) {
-                progressBar.value = 0;
-                uploadProgress = [];
-
-                for (let i = numFiles; i > 0; i--) {
-                    uploadProgress.push(0);
-                }
-            }
-
-            function updateProgress(fileNumber, percent) {
-                uploadProgress[fileNumber] = percent;
-                let total = uploadProgress.reduce((tot, curr) => tot + curr, 0) / uploadProgress.length;
-                progressBar.value = total;
-            }
-            let count = 0;
-            function previewFile(file) {
-                let reader = new FileReader();
-                reader.readAsDataURL(file);
-                reader.onloadend = function () {
-                    let video = document.getElementById("video");
-                    video.src = reader.result;
-                    document.querySelector(".circle").style.left ='0%';
-                    play.src = "/assets/media/img/play.svg";
-                    document.getElementById("gallery").appendChild(video);
-                    // let seekbar = document.querySelector(".seekbar");
-                    // seekbar.style.backgroundImage = "url('assets/media/img/seekbarimg-mp4.png')";
-                    // seekbar.style.backgroundSize = 'contain'
-                    createNewSeekBar(); 
-
-                    // video.classList.add('videoItem')
-                    // video.style.marginBottom = '10px';
-                    // video.preload = 'auto';
-                    // // video.getElementsByClassName('videoItem')
-                    // // video.setAttribute('id', 'gallery')
-
-                    // let source = document.createElement('source');
-                    // source.src = reader.result;
-                    // source.classList.add('video-src')
-                    // source.type = 'video/mp4';
-                    // video.appendChild(source);
-                };
-            }
-            function createNewSeekBar() {
-            let div = document.createElement("div");
-            div.classList.add("seekbar-2"); // You can keep the class name as "seekbar" for all seek bars if you want
-            document.querySelector(".seekbar").appendChild(div); // Assuming ".seekbar-container" is the container where you want to append the seek bars
-        }
-        </script>
+   
         <!-- <script>
                 document.getElementById("videoInput").addEventListener("change", function () {
                     var input = this;
