@@ -321,3 +321,21 @@
         <script src="/assets/js/script.js"></script>
     </body>
 </html>
+<script>
+    videoUL.innerHTML = ""; // Clear previous content
+    for (const video of videos) {
+        let videoLi = document.createElement("li");
+        videoLi.innerHTML = `
+            <a href="javascript:void(0)" class="videoCard">
+                <video class="videoItem" preload="auto" width="100%" data-setup="{}">
+                    <source src="${video}" class="video-src" type="video/mp4">
+                </video>
+                <img class="cardBtn" src="/assets/media/svg/add-circle-stroke-rounded.svg" alt="" />
+                </a>
+                <small class="videoTime">${video.duration}</small>
+                `;
+                videoUL.appendChild(videoLi);
+                videoLi.classList.add("col-md-6", "list-unstyled", "pl-0"); // Add Bootstrap grid classes
+               
+            }
+</script>

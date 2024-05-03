@@ -51,7 +51,63 @@ body {
     align-items: center;
     font-size: 13px;
 }
+.cardTime{
+    text-decoration: none;
+    color: #fff;
+    background: #000;
+    padding: 2px 5px;
+    border-radius: 5px;
+    position: absolute;
+    bottom: 15px;
+    left: 10px;
+}
+.videoCard {
+    position: relative;
+}
 
+.videoCard:hover::before {
+    content: "";
+    position: absolute;
+    top: -10;
+    left: 0;
+    height: 78px;
+    width: 100%;
+    border-radius: 14px;
+    background: #000;
+    opacity: 0.5;
+    z-index: 2; 
+    visibility: visible;
+}
+.videoCard::before {
+    content: "";
+    position: absolute;
+    top: -10;
+    left: 0;
+    height: 78px;
+    width: 100%;
+    border-radius: 14px;
+    background: #000;
+    opacity: 0.5;
+    z-index: 2; 
+    visibility: hidden;
+}
+.videoCard:hover .cardBtn{
+    display: block;
+}
+.videoCard:hover .cardTime{
+    display: none;
+}
+.cardBtn {
+    display: none;
+    height: 30px;
+    color: #fff;
+    filter: brightness(100%);
+    position: absolute;
+    bottom: 25px;
+    left: 37%;
+    
+    z-index: 3;
+}
 .heading img {
     width: 30px;
 }
