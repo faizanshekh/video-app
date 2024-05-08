@@ -20,7 +20,13 @@ function secondsToMinutesSeconds(seconds) {
 
   return `${formattedMinutes}:${formattedSeconds}`;
 }
-
+function clickBtn(btn) {
+  var videoItem = btn.parentNode.querySelector(".videoItem");
+  var src = videoItem.querySelector(".video-src").src;
+  CurrVideo.src = src;
+        play.src = "/assets/media/img/play.svg";
+      document.querySelector(".circle").style.left = "0";
+}
 async function getSongs(folder) {
   currFolder = folder;
   console.log(currFolder);
@@ -160,17 +166,18 @@ async function getVideos(folder) {
       let duration = video.duration;
       let videoLi = document.createElement("li");
       videoLi.innerHTML = `
-                <a href="javascript:void(0)" class="videoCard">
+                <a href="javascript:void(0)" class="videoCard"  onclick="clickBtn(this)">
                     <video class="videoItem"  preload="auto" width="100%" data-setup="{}">
                         <source src="${videoSrc}" class="video-src" type="video/mp4">
                     </video>
-                    <img class="cardBtn" src="/assets/media/svg/add-circle-stroke-rounded.svg" alt="" />
+                    <img class="cardBtn"  src="/assets/media/svg/add-circle-stroke-rounded.svg" alt="" />
                    
                     <small class="cardTime">${formatTime(duration)}</small>
                 </a>
             `;
       videoUL.appendChild(videoLi);
       videoLi.classList.add("col-md-6", "list-unstyled", "pl-0"); // Add Bootstrap grid classes
+      videoLi.style.height="100%"
     };
   }
 
@@ -188,6 +195,7 @@ async function getVideos(folder) {
 }
 
 
+
 async function mainVideos() {
   await getVideos("video/cs");
 
@@ -201,18 +209,18 @@ async function mainVideos() {
     }
   });
 
-  var videoItems = document.querySelectorAll(".videoItem");
-  videoItems.forEach((videoItem) => {
-    videoItem.addEventListener("click", (e) => {
-      e.stopPropagation();
-      let src = videoItem.querySelector(".video-src").src;
-      CurrVideo.src = src;
-      play.src = "/assets/media/img/play.svg";
-      document.querySelector(".circle").style.left = "0";
+  // var videoItems = document.querySelectorAll(".videoItem");
+  // videoItems.forEach((videoItem) => {
+  //   videoItem.addEventListener("click", (e) => {
+  //     e.stopPropagation();
+  //     let src = videoItem.querySelector(".video-src").src;
+  //     CurrVideo.src = src;
+  //     play.src = "/assets/media/img/play.svg";
+  //     document.querySelector(".circle").style.left = "0";
 
-      // localStorage.setItem("video", JSON.stringify({ Src: CurrVideo.src }));
-    });
-  });
+  //     // localStorage.setItem("video", JSON.stringify({ Src: CurrVideo.src }));
+  //   });
+  // });
   // Listen for timeupdate event
 
   CurrVideo.addEventListener("timeupdate", () => {
@@ -284,7 +292,7 @@ function trimVideo() {
       video.pause();
       play.src = "/assets/media/img/play.svg";
       video.currentTime = endTime;
-    }, (endTime - startTime) * 1200);
+    }, (endTime - startTime) * 1100);
     modalHide();
   } else {
     alert("Please enter valid start and end times.");
@@ -412,3 +420,4 @@ function createNewSeekBar() {
   div.classList.add("seekbar-2"); // You can keep the class name as "seekbar" for all seek bars if you want
   document.querySelector(".seekbar").appendChild(div); // Assuming ".seekbar-container" is the container where you want to append the seek bars
 }
+

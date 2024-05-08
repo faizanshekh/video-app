@@ -78,19 +78,19 @@ body {
     z-index: 2; 
     visibility: visible;
 }
-.videoCard::before {
+/* .videoCard::before {
     content: "";
     position: absolute;
     top: -10;
     left: 0;
-    height: 78px;
+    height: 100%;
     width: 100%;
     border-radius: 14px;
     background: #000;
     opacity: 0.5;
     z-index: 2; 
     visibility: hidden;
-}
+} */
 .videoCard:hover .cardBtn{
     display: block;
 }
@@ -326,7 +326,7 @@ body {
     height: 40px;
     width: 98%;
     /* background-image: url(/assets/media/img/seekbarimg-mp4.png); */
-    background: #ccc;
+    background: #eceaea;
     background-size: contain;
     position: absolute;
     top: 50%;
