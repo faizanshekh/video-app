@@ -90,19 +90,15 @@ async function mainSongs() {
     if (currentSong.src !== songs[index]) {
       currentSong.src = songs[index];
     }
-
     if (isPlaying) {
       currentSong.pause();
       playButtons[index].src = "/assets/media/img/play.svg";
       isPlaying = false;
       CurrVideo.pause();
-      play.src = "/assets/media/img/play.svg";
     } else {
       currentSong.play();
       isPlaying = true;
       playButtons[index].src = "/assets/media/img/pause.svg";
-      CurrVideo.play();
-      play.src = "/assets/media/img/pause.svg";
     }
   }
 
@@ -164,7 +160,6 @@ async function getVideos(folder) {
     video.preload = "metadata"; // Load metadata only (including duration)
     video.onloadedmetadata = function () {
       let duration = video.duration;
-      let videoLi = document.createElement("li");
       videoLi.innerHTML = `
                 <a href="javascript:void(0)" class="videoCard"  onclick="clickBtn(this)">
                     <video class="videoItem"  preload="auto" width="100%" data-setup="{}">
