@@ -14,7 +14,7 @@
     border-right: 1px solid #ccc;
     margin-top: 0 !important;
 }
-.close {
+#close {
     display: none;
 }
 
@@ -24,7 +24,7 @@ body {
 }
 
 .left {
-    width: 25vw;
+    width: 30vw;
     padding: 0 10px 10px 10px;
 }
 
@@ -45,8 +45,7 @@ body {
     display: flex;
     gap: 15px;
     width: 100%;
-    padding-top: 14px;
-    padding: 23px 14px;
+    padding: 23px 0px;
     font-weight: bold;
     align-items: center;
     font-size: 13px;
@@ -70,7 +69,7 @@ body {
     position: absolute;
     top: -10;
     left: 0;
-    height: 78px;
+    height: 63px;
     width: 100%;
     border-radius: 14px;
     background: #000;
@@ -103,9 +102,8 @@ body {
     color: #fff;
     filter: brightness(100%);
     position: absolute;
-    bottom: 25px;
+    bottom: 20px;
     left: 37%;
-    
     z-index: 3;
 }
 .heading img {
@@ -115,7 +113,6 @@ body {
 .library {
     height: 75vh;
     position: relative;
-    overflow-y: scroll;
     overflow-x: hidden;
 }
 
@@ -131,6 +128,27 @@ body {
 
 .footer a {
     color: grey;
+}
+.media-item {
+    text-decoration: none !important;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.3s;
+}
+.media-item:hover {
+    background-color: #f8f9fa;
+}
+.media-icon {
+    font-size: 1rem;
+    margin-right: 15px;
+}
+.media-text {
+    font-size: 1rem;
+    font-weight: 500;
 }
 
 .right {
@@ -253,7 +271,7 @@ body {
     width: 100%;
     padding: 12px;
     min-height: 40px;
-    overflow-y: scroll;
+    /* overflow-y: scroll; */
 }
 
 .songbuttons {
@@ -446,7 +464,7 @@ p {
         left: -130%;
         transition: all 0.3s;
         z-index: 1;
-        width: 373px;
+        width: 100%;
         background-color: white;
         padding: 0;
         height: 100vh;
@@ -454,16 +472,21 @@ p {
         top: 0;
     }
 
+    .abovebar {
+        display: flex;
+        justify-content: start;
+        margin: 20px 0;
+        width: 100%;
+        height: 22vh;
+    }
     .songinfo,
     .songtime {
         width: auto;
     }
 
-    .left .close {
-        position: absolute;
-        right: 31px;
-        top: 25px;
-        width: 29px;
+    #close {
+       float: right;
+       margin: 20px 5px;
     }
 
     .timevol {
@@ -478,17 +501,12 @@ p {
         width: 100vw;
     }
 
-    .playbar {
-        width: calc(100vw - 75px);
-    }
 
     .seekbar {
         width: calc(100vw - 120px);
+        margin-top: 30px;
     }
-    .seekbar-2 {
-        width: calc(100vw - 120px);
-    }
-
+  
 
     .hamburger {
         display: block;
@@ -498,16 +516,13 @@ p {
         margin: 0;
     }
 
-    .card {
-        width: 55vw;
-    }
 
     .cardContainer {
         margin: 0;
         justify-content: center;
     }
 
-    .close {
+    #close {
         display: block;
     }
 
@@ -525,6 +540,29 @@ p {
 
     .playbar {
         right: 25px;
+    }
+    .videoCard:hover::before {
+        content: "";
+        position: absolute;
+        top: -10;
+        left: 0;
+        height: 143px;
+        width: 100%;
+        border-radius: 14px;
+        background: #000;
+        opacity: 0.5;
+        z-index: 2; 
+        visibility: visible;
+    }
+    .cardBtn {
+        display: none;
+        height: 30px;
+        color: #fff;
+        filter: brightness(100%);
+        position: absolute;
+        bottom: 52px;
+        left: 43%;
+        z-index: 3;
     }
 }
 
@@ -551,9 +589,9 @@ p {
     }
 
     .library {
-        height: 60vh;
+        height: auto;
     }
-
+    
     .left {
         width: 100vw;
     }
