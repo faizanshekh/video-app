@@ -56,7 +56,7 @@ async function getSongs(folder) {
             <img class="invert" width="34" src="/assets/media/img/music.svg" alt="">
             <div class="info d-flex justify-content-between align-items-center">
                 <div class="ml-2">${song
-                  .slice(31, 90)
+                  .slice(47, 90)
                   .replaceAll("%", " ")
                   .replaceAll("20", " ")}</div>
                 <img class="playButton" width="28" src="/assets/media/img/play.svg" alt="">
@@ -418,8 +418,8 @@ function previewFile(file) {
     // video.appendChild(source);
   };
 }
-function createNewSeekBar() {
-  let div = document.createElement("div");
-  div.classList.add("seekbar-2"); // You can keep the class name as "seekbar" for all seek bars if you want
-  document.querySelector(".seekbar").appendChild(div); // Assuming ".seekbar-container" is the container where you want to append the seek bars
-}
+// function createNewSeekBar() {
+//   let div = document.createElement("div");
+//   div.classList.add("seekbar-2"); // You can keep the class name as "seekbar" for all seek bars if you want
+//   document.querySelector(".seekbar").appendChild(div); // Assuming ".seekbar-container" is the container where you want to append the seek bars
+// }
